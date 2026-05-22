@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/add_page">Add Goal</a>
+    <a href="/completed">Completed</a>
+    <a href="/achievements">Achievements</a>
+    <a href="/chat">Chat Bot</a>
+    <a href="/chat_history">Chat History</a>
+</div>
+<div class="container">
+    <h1>Chat History</h1>
+    {% for msg in history %}
+        <div class="message-block" style="margin-bottom: 15px; padding: 10px; background: #102A43; border-radius: 8px;">
+            <strong>{{ msg['role']|upper }}</strong> <small>{{ msg['timestamp'] }}</small>
+            <p>{{ msg['message'] }}</p>
+        </div>
+    {% endfor %}
+    {% if not history %}
+        <p>No messages yet. Write something in the chat bot.</p>
+    {% endif %}
+</div>
+</body>
+</html>

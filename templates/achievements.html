@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Achievements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .category-block {
+            margin-top: 30px;
+            border-left: 4px solid #1E6091;
+            padding-left: 15px;
+        }
+        .category-title {
+            color: #1E90FF;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/add_page">Add Goal</a>
+    <a href="/completed">Completed</a>
+    <a href="/achievements">Achievements</a>
+    <a href="/chat">Chat Bot</a>
+</div>
+
+<div class="container">
+
+    <h1>Achievements by Category</h1>
+
+    {% for category, milestones in achievements_dict.items() %}
+    <div class="category-block">
+        <h2 class="category-title">{{ category }}</h2>
+        <p>Goals completed in this category: <strong>{{ counts[category] }}</strong></p>
+
+        {% for number, text in milestones.items() %}
+        <div class="goal">
+            {% if counts[category] >= number %}
+                <h3>[UNLOCKED] {{ text }} <small style="color: #198754; font-size: 14px;">(Earned for {{ number }} goals)</small></h3>
+            {% else %}
+                <h3 style="opacity: 0.6;">[LOCKED] {{ text }} <small style="color: #aaa; font-size: 14px;">(Requires {{ number }} completed goals)</small></h3>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
